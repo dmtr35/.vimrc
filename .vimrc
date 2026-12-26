@@ -62,13 +62,14 @@ set incsearch										" Поиск обновляется по мере вво�
 set autowrite										" Автоматически сохраняет файл перед выполнением команд, таких как :next или :make
 "set nohlsearch									" подсветка поиска
 set hls is											" Включает подсветку поиска.
-"set number											" Номерацию строк
-set mouse=											" отключает управление мышью.
+"set numbe											" Номерацию строк
+set mouse=											" отключает управление мышью. (:set mouse=)
 "set relativenumber							" относительные номера строк
+"set noexpandtab								" Табуляция не заменяется пробелами.
+set expandtab                   " Заменять табуляцию пробелами
 set tabstop=2										" Табуляция отображается как 2 пробела.
-set softtabstop=4								" При нажатии Backspace удаляется 4 пробела
-set noexpandtab									" Табуляция не заменяется пробелами.
-set shiftwidth=2								" Количество пробелов для отступов — 2.
+set softtabstop=2								" При нажатии Backspace удаляется 4 пробела
+set shiftwidth=2                " Количество пробелов для отступов — 2.
 set shiftround									" Выравнивает отступы по кратным значениям shiftwidth
 set backspace=indent,eol,start  " Разрешает удаление отступов, конца строки и начальных символов в режиме вставки.
 set autoindent									" Включает автоматическое добавление отступов
@@ -98,40 +99,40 @@ nnoremap <silent> <A-Up> :if line('.') > 1 \| let l = line('.') \| let c = col('
 nnoremap <silent> <A-Down> ddp
 
 " ========================================================================
-" plugins
-call plug#begin('~/.vim/plugged')
-" Plug 'vim-scripts/hexman.vim'
-Plug 'puremourning/vimspector'
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
-call plug#end()
-
-filetype plugin indent on
-syntax on
-
-command! Breakpoint call vimspector#ToggleBreakpoint()
-command! Continue call vimspector#Continue()
-command! StepInto call vimspector#StepInto()
-command! StepOver call vimspector#StepOver()
-command! StepOut call vimspector#StepOut()
-command! Reset call vimspector#Reset()
-
-nnoremap <F5> :Continue<CR>
-nnoremap <F4> :Breakpoint<CR>
-nnoremap <F7> :StepInto<CR>
-nnoremap <F8> :StepOver<CR>
-nnoremap <F6> :StepOut<CR>
-nnoremap <F9> :Reset<CR>
-" ========================================================================
-" автодополнения по нажатию TAB
-inoremap <silent><expr> <TAB>
-      \ pumvisible() ? "\<C-n>" :
-      \ CheckBackspace() ? "\<TAB>" :
-      \ coc#refresh()
-
-inoremap <silent><expr> <S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
-
-function! CheckBackspace() abort
-  let col = col('.') - 1
-  return !col || getline('.')[col - 1]  =~# '\s'
-endfunction
+"" plugins
+"call plug#begin('~/.vim/plugged')
+"" Plug 'vim-scripts/hexman.vim'
+"Plug 'puremourning/vimspector'
+"Plug 'neoclide/coc.nvim', {'branch': 'release'}
+"call plug#end()
+"
+"filetype plugin indent on
+"syntax on
+"
+"command! Breakpoint call vimspector#ToggleBreakpoint()
+"command! Continue call vimspector#Continue()
+"command! StepInto call vimspector#StepInto()
+"command! StepOver call vimspector#StepOver()
+"command! StepOut call vimspector#StepOut()
+"command! Reset call vimspector#Reset()
+"
+"nnoremap <F5> :Continue<CR>
+"nnoremap <F4> :Breakpoint<CR>
+"nnoremap <F7> :StepInto<CR>
+"nnoremap <F8> :StepOver<CR>
+"nnoremap <F6> :StepOut<CR>
+"nnoremap <F9> :Reset<CR>
+"" ========================================================================
+"" автодополнения по нажатию TAB
+"inoremap <silent><expr> <TAB>
+"      \ pumvisible() ? "\<C-n>" :
+"      \ CheckBackspace() ? "\<TAB>" :
+"      \ coc#refresh()
+"
+"inoremap <silent><expr> <S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
+"
+"function! CheckBackspace() abort
+"  let col = col('.') - 1
+"  return !col || getline('.')[col - 1]  =~# '\s'
+"endfunction
 " ========================================================================
