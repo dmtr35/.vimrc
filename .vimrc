@@ -63,7 +63,7 @@ set autowrite										" Автоматически сохраняет файл 
 "set nohlsearch									" подсветка поиска
 set hls is											" Включает подсветку поиска.
 "set numbe											" Номерацию строк
-set mouse=											" отключает управление мышью. (:set mouse=)
+"set mouse=											" отключает управление мышью. (:set mouse=)
 "set relativenumber							" относительные номера строк
 "set noexpandtab								" Табуляция не заменяется пробелами.
 set expandtab                   " Заменять табуляцию пробелами
@@ -90,9 +90,13 @@ set wrap												" Включает перенос строк.
 set linebreak										" Переносы происходят только на пробелах, чтобы текст выглядел аккуратнее.
 
 " Назначить Ctrl + a для переключения на следующий буфер
-nnoremap <C-a> :bnext<CR>
+nnoremap <C-w> :bnext<CR>
 " Назначить Ctrl + q для переключения на предыдущий буфер
 nnoremap <C-q> :bprev<CR>
+" Выделение всего файла
+nnoremap <silent> <C-a> ggVG
+" Копировать выделеное
+vnoremap <silent> <C-c> "+y
 
 " Назначить alt+up, alt+down -> удалить строку, вставить выше, ниже
 nnoremap <silent> <A-Up> :if line('.') > 1 \| let l = line('.') \| let c = col('.') \| if line('.') == line('$') \| execute "normal! ddP" \| else \| execute "normal! ddkP" \| endif \| call cursor(l - 1, c) \| endif<CR>
