@@ -89,6 +89,7 @@ filetype on											" Включает автоматическое опред
 set wrap												" Включает перенос строк.
 set linebreak										" Переносы происходят только на пробелах, чтобы текст выглядел аккуратнее.
 
+" mappings
 " Назначить Ctrl + a для переключения на следующий буфер
 nnoremap <C-w> :bnext<CR>
 " Назначить Ctrl + q для переключения на предыдущий буфер
@@ -97,6 +98,8 @@ nnoremap <C-q> :bprev<CR>
 nnoremap <silent> <C-a> ggVG
 " Копировать выделеное
 vnoremap <silent> <C-c> "+y
+" Вырезать выделенное
+vnoremap <silent> <C-x> "+x
 
 " Назначить alt+up, alt+down -> удалить строку, вставить выше, ниже
 nnoremap <silent> <A-Up> :if line('.') > 1 \| let l = line('.') \| let c = col('.') \| if line('.') == line('$') \| execute "normal! ddP" \| else \| execute "normal! ddkP" \| endif \| call cursor(l - 1, c) \| endif<CR>
